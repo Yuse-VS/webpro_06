@@ -202,4 +202,29 @@ app.post("/valfalk/update/:number", (req, res) => {
   res.redirect('/valfalk/' + number);
 });
 
+// Delete（削除確認の表示）
+app.get("/valfalk/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = valfalk[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/valfalk", name: "武器一覧" });
+    return;
+  }
+  res.render('valfalk_delete', { id: number, data: detail });
+});
+
+// Delete（削除処理）
+app.post("/valfalk/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( valfalk[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/valfalk", name: "武器一覧" });
+    return;
+  }
+  // splice( 位置, 個数 ) で，number 番目から1個を配列から取り除く
+  valfalk.splice( number, 1 );
+  console.log( valfalk );
+  res.redirect('/valfalk');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
