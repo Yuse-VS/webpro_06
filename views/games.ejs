@@ -5,15 +5,17 @@
   <title>ゲーム一覧</title>
 </head>
 <body>
-  <h2>ゲームと制作企業の一覧</h2>
+  <h2>ゲームの一覧</h2>
   <table>
     <tr><th>ID</th><th>ゲーム名</th><th>制作企業</th></tr>
+      <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td>
-        <td><%= row.title %></td>
+        <td><a href="/games/<%= number %>"><%= row.title %></a></td>
         <td><%= row.company %></td></tr>
+        <% number += 1 %>
       <% } %>
   </table>
-  <p><a href="/public/games_add.html">ゲームを追加する</a></p>
+  <p><a href="/games/create">追加</a></p>
 </body>
 </html>
