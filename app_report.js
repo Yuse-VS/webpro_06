@@ -27,6 +27,12 @@ app.get("/games", (req, res) => {
   res.render('games', { data: games });
 });
 
+// Create（追加フォームの表示）
+// ※ /games/:number より先に書かないと "create" が :number として扱われる
+app.get("/games/create", (req, res) => {
+  res.render('games_new');
+});
+
 // Read（詳細表示）
 app.get("/games/:number", (req, res) => {
   // Number() で変換すると，数字以外（"abc" など）は NaN になり，配列から取り出すと undefined になる
@@ -37,6 +43,21 @@ app.get("/games/:number", (req, res) => {
     return;
   }
   res.render('games_detail', { id: number, data: detail });
+});
+
+// Create（追加処理）
+app.post("/games", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は既存データの最大値 + 1 を自動で割り当てる（削除後も重複しないように）
+  const id = Math.max( 0, ...games.map( g => g.id ) ) + 1;
+  const title = req.body.title;
+  const company = req.body.company;
+  const genre = req.body.genre;
+  const year = Number( req.body.year );
+  const platform = req.body.platform;
+  games.push( { id: id, title: title, company: company, genre: genre, year: year, platform: platform } );
+  console.log( games );
+  res.redirect('/games');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
