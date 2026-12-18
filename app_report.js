@@ -115,4 +115,25 @@ app.post("/games/delete/:number", (req, res) => {
   res.redirect('/games');
 });
 
+// ===================================================================
+// バルファルク武器一覧システム（/valfalk）
+// ===================================================================
+
+// MHXX の天彗龍バルファルクの素材から作る武器（各武器種の最終強化）
+// 攻撃力・属性・スロットは Kiranico（https://mhxx.kiranico.com/）の値．会心率は未確認
+let valfalk = [
+  { id:1, name:"赫醒大剣バルハーリィ", type:"大剣", rarity:7, attack:300, affinity:0, element:"龍属性 55", slots:2 },
+  { id:2, name:"赫醒刀【閃武】", type:"太刀", rarity:7, attack:300, affinity:0, element:"龍属性 36", slots:2 },
+  { id:3, name:"赫醒剣アルゴルク", type:"片手剣", rarity:7, attack:300, affinity:0, element:"龍属性 44", slots:2 },
+  { id:4, name:"赫醒刃リクヘスト", type:"双剣", rarity:7, attack:300, affinity:0, element:"龍属性 30", slots:2 },
+  { id:5, name:"赫醒鎚マグナウド", type:"ハンマー", rarity:7, attack:290, affinity:0, element:"龍属性 44", slots:2 },
+  { id:6, name:"赫醒弓ヘヴンゲイト", type:"弓", rarity:7, attack:320, affinity:0, element:"龍属性 18", slots:2 },
+];
+
+// 一覧
+app.get("/valfalk", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('valfalk', { data: valfalk });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>バルファルク武器一覧</title>
+</head>
+<body>
+  <h2>バルファルク武器の一覧</h2>
+  <table>
+    <tr><th>ID</th><th>武器種</th><th>武器名</th><th>攻撃力</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.type %></td>
+        <td><a href="/valfalk/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.attack %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <p><a href="/valfalk/create">追加</a></p>
+</body>
+</html>
