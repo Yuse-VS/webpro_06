@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/valfalk/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>武器名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>武器種</td><td><input type="text" name="type" value="<%= data.type %>" required></td></tr>
+      <tr><td>レア度</td><td><input type="number" name="rarity" value="<%= data.rarity %>" min="1" max="10" required></td></tr>
+      <tr><td>攻撃力</td><td><input type="number" name="attack" value="<%= data.attack %>" min="0" required></td></tr>
+      <tr><td>会心率（%）</td><td><input type="number" name="affinity" value="<%= data.affinity %>" min="-100" max="100" required></td></tr>
+      <tr><td>属性・状態異常</td><td><input type="text" name="element" value="<%= data.element %>">（なしの場合は空欄）</td></tr>
+      <tr><td>スロット数</td><td><input type="number" name="slots" value="<%= data.slots %>" min="0" max="3" required></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/valfalk/<%= id %>">詳細に戻る</a>
+</body>
+</html>

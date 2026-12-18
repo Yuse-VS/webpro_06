@@ -170,4 +170,36 @@ app.post("/valfalk", (req, res) => {
   res.redirect('/valfalk');
 });
 
+// Edit（編集フォームの表示）
+app.get("/valfalk/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = valfalk[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/valfalk", name: "武器一覧" });
+    return;
+  }
+  res.render('valfalk_edit', { id: number, data: detail });
+});
+
+// Update（更新処理）
+app.post("/valfalk/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( valfalk[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/valfalk", name: "武器一覧" });
+    return;
+  }
+  // id は変更しない
+  valfalk[number].name = req.body.name;
+  valfalk[number].type = req.body.type;
+  valfalk[number].rarity = Number( req.body.rarity );
+  valfalk[number].attack = Number( req.body.attack );
+  valfalk[number].affinity = Number( req.body.affinity );
+  valfalk[number].element = req.body.element;
+  valfalk[number].slots = Number( req.body.slots );
+  console.log( valfalk );
+  // 更新後は，変更した項目を確認できるように詳細ページを表示する
+  res.redirect('/valfalk/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
