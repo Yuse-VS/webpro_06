@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>武器の追加</title>
+</head>
+<body>
+  <h2>バルファルク武器の追加</h2>
+  <form action="/valfalk" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>武器名</td><td><input type="text" name="name" required></td></tr>
+      <tr><td>武器種</td><td><input type="text" name="type" required></td></tr>
+      <tr><td>レア度</td><td><input type="number" name="rarity" min="1" max="10" required></td></tr>
+      <tr><td>攻撃力</td><td><input type="number" name="attack" min="0" required></td></tr>
+      <tr><td>会心率（%）</td><td><input type="number" name="affinity" min="-100" max="100" required></td></tr>
+      <tr><td>属性・状態異常</td><td><input type="text" name="element">（なしの場合は空欄）</td></tr>
+      <tr><td>スロット数</td><td><input type="number" name="slots" min="0" max="3" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/valfalk">一覧に戻る</a>
+</body>
+</html>

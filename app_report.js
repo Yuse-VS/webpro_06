@@ -136,6 +136,12 @@ app.get("/valfalk", (req, res) => {
   res.render('valfalk', { data: valfalk });
 });
 
+// Create（追加フォームの表示）
+// ※ /valfalk/:number より先に書かないと "create" が :number として扱われる
+app.get("/valfalk/create", (req, res) => {
+  res.render('valfalk_new');
+});
+
 // Read（詳細表示）
 app.get("/valfalk/:number", (req, res) => {
   const number = Number( req.params.number );
@@ -145,6 +151,23 @@ app.get("/valfalk/:number", (req, res) => {
     return;
   }
   res.render('valfalk_detail', { id: number, data: detail });
+});
+
+// Create（追加処理）
+app.post("/valfalk", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は既存データの最大値 + 1 を自動で割り当てる（削除後も重複しないように）
+  const id = Math.max( 0, ...valfalk.map( w => w.id ) ) + 1;
+  const name = req.body.name;
+  const type = req.body.type;
+  const rarity = Number( req.body.rarity );
+  const attack = Number( req.body.attack );
+  const affinity = Number( req.body.affinity );
+  const element = req.body.element;
+  const slots = Number( req.body.slots );
+  valfalk.push( { id: id, name: name, type: type, rarity: rarity, attack: attack, affinity: affinity, element: element, slots: slots } );
+  console.log( valfalk );
+  res.redirect('/valfalk');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
