@@ -1,0 +1,61 @@
+# レポート作業 タスクリスト
+
+対象システム：ゲーム管理（`/games`），バルファルク武器一覧（`/valfalk`），アニメ作品管理（`/anime`）
+
+※絵文字はGithub拡張なので，Github上で確認すること
+
+- [x] 全体構想 :thinking:
+  - [x] 対象とする3システムの決定
+  - [x] 共通の機能（一覧・詳細・追加・変更・削除）の決定
+  - [x] リソース名の統一ルールの決定（`/xxx`，`/xxx/:number`，`/xxx/create` など）
+  - [x] ページ遷移の統一ルールの決定（追加・変更・削除の後にどのページを表示するか）
+- [ ] 開発者向けドキュメントの作業（システムごとに1つ，計3つ）
+  - [x] ドキュメントの構成の検討 :thinking:
+  - [x] spec.md（仮）の作成 :writing_hand:
+  - [x] 共通部分
+    - [x] 概要 :writing_hand:
+    - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [x] ページ遷移図（Mermaid） :writing_hand:
+  - [ ] ゲーム管理システム
+    - [x] データ構造の決定 :thinking:
+    - [x] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] バルファルク武器一覧システム
+    - [x] データ構造の決定 :thinking:
+    - [x] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] アニメ作品管理システム
+    - [x] データ構造の決定 :thinking:
+    - [x] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+- [ ] プログラムの作成（webpro_06） :computer:
+  - [ ] ゲーム管理システム（`/games` を一覧・詳細・追加・変更・削除に拡張）
+  - [ ] バルファルク武器一覧システム
+  - [ ] アニメ作品管理システム
+  - [ ] すべてのJSファイルの先頭に `"use strict";` があるか確認
+  - [ ] 3システムの動作確認（一覧・詳細・追加・変更・削除）
+  - [ ] Githubにpush
+- [ ] 管理者向けドキュメントの作業（全体で1つ）
+  - [ ] インストールから起動までの手順確認 :computer:
+  - [ ] インストール方法 :writing_hand:
+  - [ ] 起動方法 :writing_hand:
+  - [ ] 起動できない場合 :writing_hand:
+  - [ ] 終了方法 :writing_hand:
+  - [ ] 分かっている不具合 :writing_hand:
+- [ ] 利用者向けドキュメントの作業（代表的な1システム）
+  - [ ] 対象システムの決定 :thinking:
+  - [ ] 構成の検討 :thinking:
+  - [ ] スクリーンショットの保存と整理 :computer:
+  - [ ] 概要 :writing_hand:
+  - [ ] 使用できる機能 :writing_hand:
+  - [ ] 起動画面 :writing_hand:
+  - [ ] 一覧表示 :writing_hand:
+  - [ ] 詳細表示 :writing_hand:
+  - [ ] データ追加 :writing_hand:
+  - [ ] データ削除 :writing_hand:
+  - [ ] データ編集 :writing_hand:
+- [ ] 最終確認
+  - [ ] レポートにGithubのURLを記載
+  - [ ] 授業で説明していない技術があれば，概要と採用理由を記載
+  - [ ] リソース名やページ遷移が統一できていない箇所があれば，理由を記載
+- [ ] 提出 :tada:
