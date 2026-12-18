@@ -90,4 +90,29 @@ app.post("/games/update/:number", (req, res) => {
   res.redirect('/games/' + number);
 });
 
+// Delete（削除確認の表示）
+app.get("/games/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = games[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/games", name: "ゲーム一覧" });
+    return;
+  }
+  res.render('games_delete', { id: number, data: detail });
+});
+
+// Delete（削除処理）
+app.post("/games/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( games[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/games", name: "ゲーム一覧" });
+    return;
+  }
+  // splice( 位置, 個数 ) で，number 番目から1個を配列から取り除く
+  games.splice( number, 1 );
+  console.log( games );
+  res.redirect('/games');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
