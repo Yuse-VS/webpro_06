@@ -27,4 +27,16 @@ app.get("/games", (req, res) => {
   res.render('games', { data: games });
 });
 
+// Read（詳細表示）
+app.get("/games/:number", (req, res) => {
+  // Number() で変換すると，数字以外（"abc" など）は NaN になり，配列から取り出すと undefined になる
+  const number = Number( req.params.number );
+  const detail = games[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/games", name: "ゲーム一覧" });
+    return;
+  }
+  res.render('games_detail', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
