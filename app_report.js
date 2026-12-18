@@ -60,4 +60,34 @@ app.post("/games", (req, res) => {
   res.redirect('/games');
 });
 
+// Edit（編集フォームの表示）
+app.get("/games/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = games[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/games", name: "ゲーム一覧" });
+    return;
+  }
+  res.render('games_edit', { id: number, data: detail });
+});
+
+// Update（更新処理）
+app.post("/games/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( games[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/games", name: "ゲーム一覧" });
+    return;
+  }
+  // id は変更しない
+  games[number].title = req.body.title;
+  games[number].company = req.body.company;
+  games[number].genre = req.body.genre;
+  games[number].year = Number( req.body.year );
+  games[number].platform = req.body.platform;
+  console.log( games );
+  // 更新後は，変更した項目を確認できるように詳細ページを表示する
+  res.redirect('/games/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
