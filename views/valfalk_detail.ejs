@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>武器名</td><td><%= data.name %></td></tr>
+    <tr><td>武器種</td><td><%= data.type %></td></tr>
+    <tr><td>レア度</td><td><%= data.rarity %></td></tr>
+    <tr><td>攻撃力</td><td><%= data.attack %></td></tr>
+    <tr><td>会心率</td><td><%= data.affinity %>%</td></tr>
+    <tr><td>属性・状態異常</td><td><%= data.element === "" ? "なし" : data.element %></td></tr>
+    <tr><td>スロット数</td><td><%= data.slots %></td></tr>
+  </table>
+  <a href="/valfalk/edit/<%= id %>">編集</a>
+  <a href="/valfalk/delete/<%= id %>">削除</a>
+  <a href="/valfalk">一覧に戻る</a>
+</body>
+</html>

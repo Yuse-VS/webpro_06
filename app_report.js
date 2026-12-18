@@ -136,4 +136,15 @@ app.get("/valfalk", (req, res) => {
   res.render('valfalk', { data: valfalk });
 });
 
+// Read（詳細表示）
+app.get("/valfalk/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = valfalk[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/valfalk", name: "武器一覧" });
+    return;
+  }
+  res.render('valfalk_detail', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
