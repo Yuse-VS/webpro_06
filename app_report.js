@@ -227,4 +227,23 @@ app.post("/valfalk/delete/:number", (req, res) => {
   res.redirect('/valfalk');
 });
 
+// ===================================================================
+// アニメ作品管理システム（/anime）
+// ===================================================================
+
+let anime = [
+  { id:1, title:"新世紀エヴァンゲリオン", studio:"GAINAX，タツノコプロ", year:1995, episodes:26, genre:"ロボット" },
+  { id:2, title:"カウボーイビバップ", studio:"サンライズ", year:1998, episodes:26, genre:"SF" },
+  { id:3, title:"鋼の錬金術師 FULLMETAL ALCHEMIST", studio:"ボンズ", year:2009, episodes:64, genre:"ファンタジー" },
+  { id:4, title:"魔法少女まどか☆マギカ", studio:"シャフト", year:2011, episodes:12, genre:"魔法少女" },
+  { id:5, title:"進撃の巨人（第1期）", studio:"WIT STUDIO", year:2013, episodes:25, genre:"ダークファンタジー" },
+  { id:6, title:"ぼっち・ざ・ろっく！", studio:"CloverWorks", year:2022, episodes:12, genre:"音楽" },
+];
+
+// 一覧
+app.get("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('anime', { data: anime });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
