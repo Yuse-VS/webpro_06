@@ -1,0 +1,51 @@
+/* レポート用の3システム（/games，/valfalk，/anime）で共通に使う見た目 */
+
+body {
+  margin: 24px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* 表：罫線を1本にまとめ，セルの中に余白を付ける */
+table {
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+th, td {
+  border: 1px solid #b0b8c0;
+  padding: 8px 16px;
+  text-align: left;
+}
+
+/* 見出しの行 */
+th {
+  background-color: #2f5d8a;
+  color: #ffffff;
+}
+
+/* 1行おきに薄い色を付けて，横に読みやすくする */
+tr:nth-child(odd) td {
+  background-color: #f2f6fa;
+}
+
+/* リンクどうしの間隔 */
+a {
+  margin-right: 12px;
+}
+
+/* 表の中のリンクには間隔を付けない */
+td a {
+  margin-right: 0;
+}
+
+/* 入力欄とボタン */
+input {
+  font-size: 16px;
+  padding: 4px 8px;
+}
+
+input[type="submit"] {
+  padding: 6px 24px;
+  margin-bottom: 16px;
+}
