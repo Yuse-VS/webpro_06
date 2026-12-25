@@ -36,12 +36,15 @@
   - [x] 3システムの動作確認（一覧・詳細・追加・変更・削除）
   - [ ] Githubにpush
 - [ ] 管理者向けドキュメントの作業（全体で1つ）
-  - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
-  - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
+  - [x] インストールから起動までの手順確認 :computer:
+  - [x] 概要と必要な環境 :writing_hand:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法と動作確認 :writing_hand:
+  - [x] 終了方法 :writing_hand:
+  - [x] 起動できない場合 :writing_hand:
+  - [x] 運用上の注意 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
+  - [ ] 下書き（`admin.md`）の内容を確認し，自分の言葉に直す :writing_hand:
 - [ ] 利用者向けドキュメントの作業（代表的な1システム）
   - [ ] 対象システムの決定 :thinking:
   - [ ] 構成の検討 :thinking:
