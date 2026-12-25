@@ -15,7 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 let games = [
   { id:1, title:"スーパーマリオブラザーズ", company:"任天堂", genre:"アクション", year:1985, platform:"ファミリーコンピュータ" },
   { id:2, title:"ニンテンドウオールスター！大乱闘スマッシュブラザーズ", company:"任天堂", genre:"対戦アクション", year:1999, platform:"NINTENDO64" },
-  { id:3, title:"ファイナルファンタジー", company:"スクウェア・エニックス", genre:"RPG", year:1987, platform:"ファミリーコンピュータ" },
+  { id:3, title:"ファイナルファンタジー", company:"スクウェア", genre:"RPG", year:1987, platform:"ファミリーコンピュータ" },
   { id:4, title:"モンスターハンター", company:"カプコン", genre:"ハンティングアクション", year:2004, platform:"PlayStation 2" },
   { id:5, title:"アークナイツ", company:"Yostar", genre:"タワーディフェンス", year:2020, platform:"iOS，Android" },
   { id:6, title:"アークナイツ：エンドフィールド", company:"Hypergryph", genre:"RPG", year:2026, platform:"PC，PlayStation 5，iOS，Android" },
