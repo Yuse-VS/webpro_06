@@ -46,17 +46,19 @@
   - [x] 分かっている不具合 :writing_hand:
   - [ ] 下書き（`admin.md`）の内容を確認し，自分の言葉に直す :writing_hand:
 - [ ] 利用者向けドキュメントの作業（代表的な1システム）
-  - [ ] 対象システムの決定 :thinking:
-  - [ ] 構成の検討 :thinking:
-  - [ ] スクリーンショットの保存と整理 :computer:
-  - [ ] 概要 :writing_hand:
-  - [ ] 使用できる機能 :writing_hand:
-  - [ ] 起動画面 :writing_hand:
-  - [ ] 一覧表示 :writing_hand:
-  - [ ] 詳細表示 :writing_hand:
-  - [ ] データ追加 :writing_hand:
-  - [ ] データ削除 :writing_hand:
-  - [ ] データ編集 :writing_hand:
+  - [x] 対象システムの決定（ゲーム管理システム） :thinking:
+  - [x] 構成の検討 :thinking:
+  - [x] スクリーンショットの保存と整理 :computer:
+  - [x] 概要 :writing_hand:
+  - [x] 使用できる機能 :writing_hand:
+  - [x] 起動画面 :writing_hand:
+  - [x] 一覧表示 :writing_hand:
+  - [x] 詳細表示 :writing_hand:
+  - [x] データ追加 :writing_hand:
+  - [x] データ削除 :writing_hand:
+  - [x] データ編集 :writing_hand:
+  - [x] 注意することと困ったときの対処 :writing_hand:
+  - [ ] 下書き（`user.md`）の内容を確認し，自分の言葉に直す :writing_hand:
 - [ ] 最終確認
   - [ ] レポートにGithubのURLを記載
   - [ ] 授業で説明していない技術があれば，概要と採用理由を記載
