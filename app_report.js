@@ -308,4 +308,29 @@ app.post("/anime/update/:number", (req, res) => {
   res.redirect('/anime/' + number);
 });
 
+// Delete（削除確認の表示）
+app.get("/anime/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = anime[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/anime", name: "アニメ一覧" });
+    return;
+  }
+  res.render('anime_delete', { id: number, data: detail });
+});
+
+// Delete（削除処理）
+app.post("/anime/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( anime[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/anime", name: "アニメ一覧" });
+    return;
+  }
+  // splice( 位置, 個数 ) で，number 番目から1個を配列から取り除く
+  anime.splice( number, 1 );
+  console.log( anime );
+  res.redirect('/anime');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
