@@ -278,4 +278,34 @@ app.post("/anime", (req, res) => {
   res.redirect('/anime');
 });
 
+// Edit（編集フォームの表示）
+app.get("/anime/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = anime[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/anime", name: "アニメ一覧" });
+    return;
+  }
+  res.render('anime_edit', { id: number, data: detail });
+});
+
+// Update（更新処理）
+app.post("/anime/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( anime[ number ] === undefined ) {
+    res.status(404).render('not_found', { back: "/anime", name: "アニメ一覧" });
+    return;
+  }
+  // id は変更しない
+  anime[number].title = req.body.title;
+  anime[number].studio = req.body.studio;
+  anime[number].year = Number( req.body.year );
+  anime[number].episodes = Number( req.body.episodes );
+  anime[number].genre = req.body.genre;
+  console.log( anime );
+  // 更新後は，変更した項目を確認できるように詳細ページを表示する
+  res.redirect('/anime/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
