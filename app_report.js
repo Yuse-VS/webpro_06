@@ -246,4 +246,15 @@ app.get("/anime", (req, res) => {
   res.render('anime', { data: anime });
 });
 
+// Read（詳細表示）
+app.get("/anime/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = anime[ number ];
+  if( detail === undefined ) {
+    res.status(404).render('not_found', { back: "/anime", name: "アニメ一覧" });
+    return;
+  }
+  res.render('anime_detail', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
