@@ -246,6 +246,12 @@ app.get("/anime", (req, res) => {
   res.render('anime', { data: anime });
 });
 
+// Create（追加フォームの表示）
+// ※ /anime/:number より先に書かないと "create" が :number として扱われる
+app.get("/anime/create", (req, res) => {
+  res.render('anime_new');
+});
+
 // Read（詳細表示）
 app.get("/anime/:number", (req, res) => {
   const number = Number( req.params.number );
@@ -255,6 +261,21 @@ app.get("/anime/:number", (req, res) => {
     return;
   }
   res.render('anime_detail', { id: number, data: detail });
+});
+
+// Create（追加処理）
+app.post("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は既存データの最大値 + 1 を自動で割り当てる（削除後も重複しないように）
+  const id = Math.max( 0, ...anime.map( a => a.id ) ) + 1;
+  const title = req.body.title;
+  const studio = req.body.studio;
+  const year = Number( req.body.year );
+  const episodes = Number( req.body.episodes );
+  const genre = req.body.genre;
+  anime.push( { id: id, title: title, studio: studio, year: year, episodes: episodes, genre: genre } );
+  console.log( anime );
+  res.redirect('/anime');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
