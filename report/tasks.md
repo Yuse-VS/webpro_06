@@ -16,18 +16,19 @@
     - [x] 概要 :writing_hand:
     - [x] HTTPメソッドとリソース名一覧 :writing_hand:
     - [x] ページ遷移図（Mermaid） :writing_hand:
-  - [ ] ゲーム管理システム
+  - [x] ゲーム管理システム（`dev_games.md`）
     - [x] データ構造の決定 :thinking:
     - [x] データ構造 :writing_hand:
-    - [ ] リソース名ごとの機能の詳細 :writing_hand:
-  - [ ] バルファルク武器一覧システム
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+  - [x] バルファルク武器一覧システム（`dev_valfalk.md`）
     - [x] データ構造の決定 :thinking:
     - [x] データ構造 :writing_hand:
-    - [ ] リソース名ごとの機能の詳細 :writing_hand:
-  - [ ] アニメ作品管理システム
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+  - [x] アニメ作品管理システム（`dev_anime.md`）
     - [x] データ構造の決定 :thinking:
     - [x] データ構造 :writing_hand:
-    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] 下書き（3つ）の内容を確認し，自分の言葉に直す :writing_hand:
 - [ ] プログラムの作成（webpro_06） :computer:
   - [x] ゲーム管理システム（`/games` を一覧・詳細・追加・変更・削除に拡張，`app_report.js`）
   - [x] バルファルク武器一覧システム（`/valfalk`）
