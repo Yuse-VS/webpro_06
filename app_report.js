@@ -1,6 +1,6 @@
 "use strict";
 // レポート用の3システム（ゲーム管理・バルファルク武器一覧・アニメ作品管理）のサーバ
-// 仕様は report/spec.md を参照
+// 仕様は report/dev_games.md，dev_valfalk.md，dev_anime.md を参照
 const express = require("express");
 const app = express();
 
@@ -120,7 +120,8 @@ app.post("/games/delete/:number", (req, res) => {
 // ===================================================================
 
 // MHXX の天彗龍バルファルクの素材から作る武器（各武器種の最終強化）
-// 攻撃力・属性・スロットは Kiranico（https://mhxx.kiranico.com/）の値．会心率は未確認
+// 攻撃力・属性・スロットは Kiranico（https://mhxx.kiranico.com/）の値
+// 会心率は，片手剣と双剣は 0% を確認済み．他の4件は強化前の値（0%）
 let valfalk = [
   { id:1, name:"赫醒大剣バルハーリィ", type:"大剣", rarity:7, attack:300, affinity:0, element:"龍属性 55", slots:2 },
   { id:2, name:"赫醒刀【閃武】", type:"太刀", rarity:7, attack:300, affinity:0, element:"龍属性 36", slots:2 },
